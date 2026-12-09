@@ -4,16 +4,16 @@ Entry for the make.fun bounty "One Instant Noodle Pack, One Genius Upgrade"
 (u-bryanphan-one-instant-noodle-pack-one-genius-upgrade-cc669993).
 
 The program writes one text to /output/entry.txt: a single sentence,
-162 characters of plain UTF-8, no trailing newline. It is fully
+161 characters of plain UTF-8, no trailing newline. It is fully
 deterministic: every run writes the same bytes.
 """
 
 import os
 
 UPGRADE = (
-    "Sizzle sliced shallots in oil until amber-crisp, bloom the seasoning "
-    "packet in that oil, then shower them over steaming, glossy noodles "
-    "that crackle toasty-sweet."
+    "Crush a corner of the dry noodle block and toast the crumbs golden in "
+    "butter, then shower them over the glossy strands so every bite "
+    "shatters with toasty crunch."
 )
 
 
