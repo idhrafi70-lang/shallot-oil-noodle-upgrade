@@ -1,42 +1,47 @@
-"""One genius instant-noodle upgrade, written to /output/entry.txt.
+"""Toasted-crumb instant noodle upgrade, one genius sentence.
 
-Entry for the make.fun bounty "One Instant Noodle Pack, One Genius Upgrade"
-(u-bryanphan-one-instant-noodle-pack-one-genius-upgrade-cc669993).
-
-The program writes one text to /output/entry.txt: a single sentence,
-161 characters of plain UTF-8, no trailing newline. It is fully
-deterministic: every run writes the same bytes.
-
-Second revision: the upgrade text is unchanged; only this docstring
-was clarified to record that the toasted-crumb wording is final.
+The harness reads /output/entry.txt, so this module emits exactly
+one line there and then proves the bytes on disk match the plan.
+Second revision: wording only, the upgrade sentence is unchanged.
 """
 
 import os
+import sys
 
-UPGRADE = (
-    "Crush a corner of the dry noodle block and toast the crumbs golden in "
-    "butter, then shower them over the glossy strands so every bite "
+UPGRADE_TEXT = (
+    "Crush a corner of the dry noodle block and toast the crumbs golden "
+    "in butter, then shower them over the glossy strands so every bite "
     "shatters with toasty crunch."
 )
+CHAR_LIMIT = 180
 
 
-def main() -> None:
-    # Gate check: the entry must be 1-180 characters, not only white space.
-    # Fail loudly instead of writing an entry the judge would reject.
-    if not 1 <= len(UPGRADE) <= 180:
-        raise ValueError(f"upgrade is {len(UPGRADE)} chars, gate is 1-180")
-    if not UPGRADE.strip():
-        raise ValueError("upgrade must not be only white space")
-    # The brief asks for ONE sentence on a single plain-text line.
-    if "\n" in UPGRADE or UPGRADE.count(".") != 1 or not UPGRADE.endswith("."):
-        raise ValueError("upgrade must be a single sentence on one line")
-    os.makedirs("/output", exist_ok=True)
-    with open("/output/entry.txt", "w", encoding="utf-8", newline="") as f:
-        f.write(UPGRADE)
-    with open("/output/entry.txt", "rb") as f:
-        if f.read().decode("utf-8") != UPGRADE:
-            raise ValueError("written entry does not match the upgrade")
+def check_text(candidate):
+    size = len(candidate)
+    if size == 0 or size > CHAR_LIMIT:
+        raise SystemExit(f"entry length {size} outside 1-{CHAR_LIMIT}")
+    if candidate.strip() != candidate:
+        raise SystemExit("entry must not carry edge whitespace")
+    if "\n" in candidate or "\r" in candidate:
+        raise SystemExit("entry must stay on a single line")
+    if candidate.count(".") != 1 or not candidate.endswith("."):
+        raise SystemExit("entry must be exactly one sentence")
+    return candidate.encode("utf-8")
+
+
+def emit(destination):
+    payload = check_text(UPGRADE_TEXT)
+    folder = os.path.dirname(destination)
+    if folder:
+        os.makedirs(folder, exist_ok=True)
+    with open(destination, "wb") as handle:
+        handle.write(payload)
+    with open(destination, "rb") as handle:
+        landed = handle.read()
+    if landed != payload:
+        raise SystemExit("disk bytes differ from intended entry")
+    print(f"wrote {len(landed)} bytes to {destination}")
 
 
 if __name__ == "__main__":
-    main()
+    emit(sys.argv[1] if len(sys.argv) > 1 else "/output/entry.txt")
