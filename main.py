@@ -6,6 +6,9 @@ Entry for the make.fun bounty "One Instant Noodle Pack, One Genius Upgrade"
 The program writes one text to /output/entry.txt: a single sentence,
 161 characters of plain UTF-8, no trailing newline. It is fully
 deterministic: every run writes the same bytes.
+
+Second revision: the upgrade text is unchanged; only this docstring
+was clarified to record that the toasted-crumb wording is final.
 """
 
 import os
